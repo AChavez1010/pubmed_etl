@@ -1,0 +1,226 @@
+[
+  {
+    "pmid": "38901234",
+    "title": "Machine Learning Approaches for Early Cancer Detection Using Blood Biomarkers",
+    "abstract": "This study evaluates multiple machine learning models for detecting early-stage cancer through blood-based biomarkers. We analyzed 5,000 patient samples...",
+    "journal": "Journal of Clinical Oncology",
+    "pub_date": "2024-03-15",
+    "doi": "10.1200/JCO.2024.38901234",
+    "authors": [
+      {
+        "first_name": "Sarah",
+        "last_name": "Chen",
+        "affiliation": "Stanford University"
+      },
+      {
+        "first_name": "James",
+        "last_name": "Miller",
+        "affiliation": "Stanford University"
+      },
+      {
+        "first_name": "Maria",
+        "last_name": "Garcia",
+        "affiliation": "MIT"
+      }
+    ],
+    "keywords": [
+      "machine learning",
+      "cancer detection",
+      "biomarkers",
+      "blood test"
+    ]
+  },
+  {
+    "pmid": "38901235",
+    "title": "CRISPR-Cas9 Gene Therapy for Sickle Cell Disease: Phase II Trial Results",
+    "abstract": "We report results from a Phase II clinical trial of CRISPR-based gene therapy for sickle cell disease involving 120 patients across 8 medical centers...",
+    "journal": "New England Journal of Medicine",
+    "pub_date": "2024-04-01",
+    "doi": "10.1056/NEJMoa2024.38901235",
+    "authors": [
+      {
+        "first_name": "David",
+        "last_name": "Washington",
+        "affiliation": "Johns Hopkins University"
+      },
+      {
+        "first_name": "Lisa",
+        "last_name": "Park",
+        "affiliation": "UCLA Medical Center"
+      },
+      {
+        "first_name": "Sarah",
+        "last_name": "Chen",
+        "affiliation": "Stanford University"
+      }
+    ],
+    "keywords": [
+      "CRISPR",
+      "gene therapy",
+      "sickle cell disease",
+      "clinical trial"
+    ]
+  },
+  {
+    "pmid": "38901236",
+    "title": "Impact of Mediterranean Diet on Cardiovascular Outcomes: 10-Year Follow-Up",
+    "abstract": "A comprehensive 10-year longitudinal study tracking 15,000 participants on Mediterranean dietary patterns and cardiovascular health outcomes...",
+    "journal": "The Lancet",
+    "pub_date": "2024-02-20",
+    "doi": "10.1016/S0140-6736(24)00123-4",
+    "authors": [
+      {
+        "first_name": "Marco",
+        "last_name": "Rossi",
+        "affiliation": "University of Rome"
+      },
+      {
+        "first_name": "Elena",
+        "last_name": "Petrov",
+        "affiliation": "University of Barcelona"
+      }
+    ],
+    "keywords": [
+      "Mediterranean diet",
+      "cardiovascular",
+      "longitudinal study"
+    ]
+  },
+  {
+    "pmid": "38901237",
+    "title": "Deep Learning Neural Networks for Alzheimer's Disease Prediction from MRI Scans",
+    "abstract": "We developed a deep learning model that analyzes brain MRI scans to predict Alzheimer's disease onset with 94% accuracy up to 5 years before clinical symptoms...",
+    "journal": "Nature Medicine",
+    "pub_date": "2024-05-10",
+    "doi": "10.1038/s41591-024-02891-x",
+    "authors": [
+      {
+        "first_name": "Yuki",
+        "last_name": "Tanaka",
+        "affiliation": "University of Tokyo"
+      },
+      {
+        "first_name": "James",
+        "last_name": "Miller",
+        "affiliation": "Stanford University"
+      },
+      {
+        "first_name": "Priya",
+        "last_name": "Sharma",
+        "affiliation": "All India Institute of Medical Sciences"
+      },
+      {
+        "first_name": "James",
+        "last_name": "Miller",
+        "affiliation": "Stanford University"
+      }
+    ],
+    "keywords": [
+      "deep learning",
+      "Alzheimer's",
+      "MRI",
+      "prediction",
+      "neural networks"
+    ]
+  },
+  {
+    "pmid": "38901238",
+    "title": "Antibiotic Resistance Patterns in Hospital-Acquired Infections: A Global Survey",
+    "abstract": "This global survey across 200 hospitals in 45 countries documents emerging patterns of antibiotic resistance in nosocomial infections...",
+    "journal": "The Lancet",
+    "pub_date": "2024-01-30",
+    "doi": "10.1016/S0140-6736(24)00456-7",
+    "authors": [
+      {
+        "first_name": "Ahmed",
+        "last_name": "Hassan",
+        "affiliation": "Cairo University"
+      },
+      {
+        "first_name": "Sarah",
+        "last_name": "Chen",
+        "affiliation": "Stanford University"
+      },
+      {
+        "first_name": "Robert",
+        "last_name": "Williams",
+        "affiliation": ""
+      }
+    ],
+    "keywords": [
+      "antibiotic resistance",
+      "hospital infections",
+      "global health"
+    ]
+  },
+  {
+    "pmid": "38901239",
+    "title": "mRNA Vaccine Platform for Seasonal Influenza: Efficacy and Safety Data",
+    "abstract": null,
+    "journal": "Journal of Clinical Oncology",
+    "pub_date": "2024/06/15",
+    "doi": "10.1200/JCO.2024.38901239",
+    "authors": [
+      {
+        "first_name": "Jennifer",
+        "last_name": "Adams",
+        "affiliation": "Moderna Research"
+      },
+      {
+        "first_name": "Wei",
+        "last_name": "Zhang",
+        "affiliation": "Beijing University"
+      }
+    ],
+    "keywords": [
+      "mRNA vaccine",
+      "influenza",
+      "clinical trial"
+    ]
+  },
+  {
+    "pmid": "38901237",
+    "title": "Deep Learning Neural Networks for Alzheimer's Disease Prediction from MRI Scans",
+    "abstract": "We developed a deep learning model that analyzes brain MRI scans to predict Alzheimer's disease onset with 94% accuracy...",
+    "journal": "Nature Medicine",
+    "pub_date": "2024-05-10",
+    "doi": "10.1038/s41591-024-02891-x",
+    "authors": [
+      {
+        "first_name": "Yuki",
+        "last_name": "Tanaka",
+        "affiliation": "University of Tokyo"
+      }
+    ],
+    "keywords": [
+      "deep learning",
+      "Alzheimer's"
+    ]
+  },
+  {
+    "pmid": "38901240",
+    "title": "  Gut Microbiome Diversity and Mental Health Outcomes  ",
+    "abstract": "Investigation into the relationship between gut microbiome composition and mental health disorders including depression and anxiety...",
+    "journal": "nature medicine",
+    "pub_date": "2024-04-22",
+    "doi": "10.1038/s41591-024-03012-y",
+    "authors": [
+      {
+        "first_name": "carlos",
+        "last_name": "mendez",
+        "affiliation": "university of buenos aires"
+      },
+      {
+        "first_name": "Anna",
+        "last_name": "Kowalski",
+        "affiliation": "Jagiellonian University"
+      }
+    ],
+    "keywords": [
+      "gut microbiome",
+      "mental health",
+      "depression",
+      "anxiety"
+    ]
+  }
+]
