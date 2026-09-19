@@ -1,651 +1,625 @@
 keyword_id,pmid,keyword
-1,42727528,artificial intelligence
-2,42727528,brain tumours
-3,42727528,clinical decision support
-4,42727528,digital pathology
-5,42727528,glioblastoma
-6,42727528,multimodal data integration
-7,42727528,multiomics
-8,42727528,precision oncology
-9,42727032,humans
-10,42727032,melanoma
-11,42727032,machine learning
-12,42727032,"asia, eastern"
-13,42727032,aged
-14,42727032,female
-15,42727032,male
-16,42727032,middle aged
-17,42727032,"aged, 80 and over"
-18,42727032,skin neoplasms
-19,42726150,cell-free dna
-20,42726150,dna methylation
-21,42726150,early detection
-22,42726150,ovarian cancer
-23,42726150,screening
-24,42725200,artificial intelligence
-25,42725200,deep learning
-26,42725200,digital pathology
-27,42725200,endometrial cancer
-28,42725200,machine learning
-29,42725200,precision oncology
-30,42725200,prognostic prediction
-31,42725200,radiomics
-32,42725200,risk stratification
-33,42724740,lysine β-hydroxybutyrylation (kbhb)
-34,42724740,esophageal squamous cell carcinoma (escc)
-35,42724740,machine learning
-36,42724740,single-cell rna sequencing
-37,42724740,tumor heterogeneity
-38,42724581,dna methylation
-39,42724581,cell-free dna
-40,42724581,early detection
-41,42724581,epigenetics
-42,42724581,liquid biopsy
-43,42724581,lung cancer
-44,42724581,machine learning
-45,42724581,minimal residual disease
-46,42724354,radiomics
-47,42724354,anaplastic lymphoma kinase (alk)
-48,42724354,machine learning (ml)
-49,42724354,non-small cell lung cancer (nsclc)
-50,42724148,dna vaccines
-51,42724148,dendritic cell vaccines
-52,42724148,immune checkpoint inhibitors
-53,42724148,mrna vaccines
-54,42724148,melanoma
-55,42724148,peptide-based vaccines
-56,42724148,tumor associated antigens
-57,42724148,tumor specific antigens
-58,42724148,viral vector vaccines
-59,42722659,humans
-60,42722659,deep learning
-61,42722659,magnetic resonance imaging
-62,42722659,neoplasm staging
-63,42722659,neoplasm grading
-64,42722659,female
-65,42722659,glioma
-66,42722659,roc curve
-67,42722659,breast neoplasms
-68,42722659,liver neoplasms
-69,42722659,nasopharyngeal neoplasms
-70,42722659,urinary bladder neoplasms
-71,42722659,neoplasms
-72,42722659,"image interpretation, computer-assisted"
-73,42721858,deep learning
-74,42721858,generative ai
-75,42721858,neoantigen vaccine design
-76,42721858,protein language models
-77,42721858,breast cancer immunotherapy
-78,42719871,cancer detection
-79,42719871,circulating tumor cells
-80,42719871,convolutional neural network
-81,42719871,diffuse in vivo flow cytometry
-82,42719871,machine learning
-83,42719871,signal processing
-84,42719702,cfdna fragmentomics
-85,42719702,circulating tumour dna
-86,42719702,early cancer detection
-87,42719702,early-onset colorectal cancer
-88,42719702,liquid biopsy
-89,42719702,long-read sequencing
-90,42719702,machine learning
-91,42718557,biomarkers
-92,42718557,cell population data
-93,42718557,diagnostic value
-94,42718557,lung cancer
-95,42718557,machine learning
-96,42716689,epidemiology
-97,42716689,hiv & aids
-98,42716689,machine learning
-99,42716689,methods
-100,42716689,statistics & research methods
-101,42715535,beverages
-102,42715535,deep learning
-103,42715535,humans
-104,42715535,food
-105,42715535,marketing
-106,42715535,digital media
-107,42715535,algorithms
-108,42715535,artificial intelligence
-109,42712103,2.5d deep learning
-110,42712103,p53 mutation
-111,42712103,dynamic contrast-enhanced mri
-112,42712103,hepatocellular carcinoma
-113,42711648,breast cancer recurrence
-114,42711648,clinical report analysis
-115,42711648,mixture of experts
-116,42711648,multimodal deep learning
-117,42711648,radiomics
-118,42711648,recurrence risk prediction
-119,42711648,ultrasound imaging
-120,42709940,computed tomography
-121,42709940,deep learning
-122,42709940,natural language processing
-123,42709940,neoplasm metastasis
-124,42709940,neoplasm recurrence
-125,42709940,radiology information systems
-126,42709940,retrospective studies
-127,42709940,uncertainty
-128,42709893,humans
-129,42709893,spatial transcriptomics
-130,42709893,graph neural networks
-131,42709893,deep learning
-132,42709893,breast neoplasms
-133,42709893,computational biology
-134,42709893,female
-135,42709362,artificial intelligence
-136,42709362,magnetic resonance imaging
-137,42709362,neural networks (computer)
-138,42709362,periphereal nervous system dieseases
-139,42709362,sciatic neuropathy
-140,42708715,exosomes
-141,42708715,machine learning
-142,42708715,humans
-143,42708715,surface plasmon resonance
-144,42708715,microfluidic analytical techniques
-145,42708715,gold
-146,42708715,neoplasm metastasis
-147,42708715,tumor microenvironment
-148,42708715,coculture techniques
-149,42707855,artificial intelligence
-150,42707855,electronic health records
-151,42707855,explainable artificial intelligence
-152,42707855,febrile neutropenia
-153,42707855,machine learning
-154,42707855,onco-critical care
-155,42707855,prognostication
-156,42707855,sepsis
-157,42707118,artificial intelligence
-158,42707118,bone metastases
-159,42707118,deep learning
-160,42707118,machine learning
-161,42707118,meta-analysis
-162,42707118,radiomics
-163,42707118,systematic review
-164,42706535,colonoscopy
-165,42706535,colorectal neoplasms
-166,42706535,decision support systems
-167,42706535,external validation
-168,42706535,fecal immunochemical tests
-169,42706535,machine learning
-170,42706535,retrospective cohort
-171,42706535,triage
-172,42702370,cancer
-173,42702370,circrna
-174,42702370,lncrna
-175,42702370,machine learning
-176,42702370,mirna
-177,42702370,non-coding rna
-178,42702370,pirna
-179,42699731,anticoagulants
-180,42699731,bleeding
-181,42699731,neoplasms
-182,42699731,predictive learning models
-183,42699731,risk factors
-184,42696953,aggregation-induced emission
-185,42696953,biosensor
-186,42696953,carcinoembryonic antigen
-187,42696953,electrochemiluminescence
-188,42696681,humans
-189,42696681,deep learning
-190,42696681,lung neoplasms
-191,42696681,female
-192,42696681,male
-193,42696681,body composition
-194,42696681,"tomography, x-ray computed"
-195,42696681,prognosis
-196,42696681,early detection of cancer
-197,42696681,middle aged
-198,42696681,aged
-199,42695556,anomaly detection
-200,42695556,clinical‐state validation
-201,42695556,functional connectivity
-202,42695556,glioma
-203,42695556,machine learning
-204,42695556,resting‐state fmri
-205,42695556,structural connectivity
-206,42694488,alzheimer’s disease
-207,42694488,comorbid gene study
-208,42694488,interleukin-11
-209,42694488,machine learning
-210,42694488,prostate cancer
-211,42692900,extracellular vesicles
-212,42692900,glioma
-213,42692900,liquid biopsy
-214,42692900,machine learning
-215,42692900,multi-omics
-216,42691091,humans
-217,42691091,lung neoplasms
-218,42691091,prediction algorithms
-219,42691091,life style
-220,42691091,boosting machine learning algorithms
-221,42691091,predictive learning models
-222,42691091,risk assessment
-223,42691091,bayes theorem
-224,42691091,classification algorithms
-225,42691091,support vector machine
-226,42691091,ensemble learning
-227,42691091,risk factors
-228,42691064,deep learning
-229,42691064,humans
-230,42691064,colorectal neoplasms
-231,42691064,convolutional neural networks
-232,42691064,"neural networks, computer"
-233,42690850,biomarkers
-234,42690850,lipids
-235,42690850,mass spectrometry
-236,42690850,metabolic profiling
-237,42690850,orbitrap
-238,42688382,circulating tumor dna (ctdna)
-239,42688382,gastroesaophageal cancer
-240,42688382,minimal residual disease (mrd)
-241,42688382,perioperative setting
-242,42688024,llm
-243,42688024,artificial intelligence
-244,42688024,cancer
-245,42688024,cancer diagnostics
-246,42688024,cancer treatment
-247,42688024,guideline
-248,42688024,machine learning
-249,42688024,tumour board
-250,42686798,and prediction accuracy
-251,42686798,bilstm with attention mechanism
-252,42686798,data imbalance handling
-253,42686798,deep learning in healthcare
-254,42686798,lung cancer detection
-255,42686798,overfitting mitigation
-256,42686798,textual clinical data
-257,42686798,transformer-based models
-258,42685691,cp: cancer biology
-259,42685691,cp: computational biology
-260,42685691,dna damage
-261,42685691,computer vision
-262,42685691,genomic instability
-263,42685691,genotoxins
-264,42685691,immunofluorescence
-265,42685691,machine learning
-266,42685691,micronuclei
-267,42685691,microscopy
-268,42685691,object segmentation
-269,42685611,artificial intelligence
-270,42685611,biomarker discovery
-271,42685611,cancer diagnosis
-272,42685611,cancer research
-273,42685611,digital twins
-274,42685611,precision oncology
-275,42685313,dna methylation
-276,42685313,circulating cell-free dna (cfdna)
-277,42685313,multi-cancer classification
-278,42685313,non-invasive cancer detection
-279,42685313,transfer learning
-280,42685313,transformer models
-281,42685054,radiomics
-282,42685054,rectal neoplasms
-283,42685054,humans
-284,42685054,lymphatic metastasis
-285,42685054,magnetic resonance imaging
-286,42685054,retrospective studies
-287,42685054,female
-288,42685054,male
-289,42685054,middle aged
-290,42685054,lymph nodes
-291,42685054,aged
-292,42685054,neoadjuvant therapy
-293,42685054,adipose tissue
-294,42685054,rectum
-295,42685054,neoplasm invasiveness
-296,42684409,cancer
-297,42684409,cancer screening
-298,42684409,health communication
-299,42684409,misinformation
-300,42684409,social media
-301,42684281,machine learning
-302,42684281,prostate cancer
-303,42684281,support vector machine algorithm
-304,42684281,transrectal ultrasound
-305,42684194,artificial intelligence
-306,42684194,cholangiocarcinoma
-307,42684194,deep learning
-308,42684194,diagnostic imaging
-309,42684194,digital pathology
-310,42684194,hepatocellular carcinoma
-311,42684194,precision medicine
-312,42683911,breast cancer
-313,42683911,computational statistics
-314,42683911,machine learning
-315,42683911,mass spectrometry imaging
-316,42683911,pseudotime
-317,42682041,bladder cancer
-318,42682041,artificial intelligence
-319,42682041,cystoscopy
-320,42682041,imaging
-321,42682041,machine learning
-322,42681533,bc
-323,42681533,biomarker
-324,42681533,llm
-325,42681533,ncrna
-326,42681532,aardiovascular diseases
-327,42681532,atrial fibrillation
-328,42681532,bioinformatics approach
-329,42681532,machine learning
-330,42681532,mirna profiling
-331,42681525,autoencoder
-332,42681525,biomarker
-333,42681525,machine learning
-334,42681525,multi-omics analysis
-335,42681525,prognosis
-336,42679547,aquaphotomics
-337,42679547,cancer screening
-338,42679547,kidney cancer
-339,42679547,machine learning
-340,42679547,nir spectroscopy
-341,42679547,prostate cancer
-342,42679547,urine analysis
-343,42677177,dna methylation
-344,42677177,biomarker
-345,42677177,machine learning
-346,42677177,pancreatic cancer
-347,42677177,survival
-348,42676291,h&e‐stained slides
-349,42676291,artificial intelligence (ai)
-350,42676291,diagnosis
-351,42676291,endocervical gastric‐type adenocarcinoma (gas)
-352,42676291,histopathology
-353,42676291,multicenter study
-354,42676291,multiple instance learning (mil)
-355,42675068,humans
-356,42675068,female
-357,42675068,deep learning
-358,42675068,animals
-359,42675068,neoplasm metastasis
-360,42675068,mice
-361,42675068,breast neoplasms
-362,42675068,"cell line, tumor"
-363,42675068,hsp90 heat-shock proteins
-364,42675068,"biomarkers, tumor"
-365,42675068,cell movement
-366,42675068,"gene expression regulation, neoplastic"
-367,42671081,barrett's esophagus
-368,42671081,dna methylation
-369,42671081,epigenetics
-370,42671081,esophageal cancer
-371,42666046,artificial intelligence
-372,42666046,fatty pancreas
-373,42666046,intrapancreatic fat
-374,42666046,pancreatic cancer
-375,42666046,pancreatic imaging
-376,42664958,ca125
-377,42664958,he4
-378,42664958,maldi-tof ms
-379,42664958,oc
-380,42664958,biomarker panel
-381,42664958,early detection
-382,42664958,liquid biopsy
-383,42664958,machine learning
-384,42664958,ovarian cancer
-385,42664958,serum-peptidomic
-386,42664649,biomarkers
-387,42664649,breath metabolomics
-388,42664649,metabolic network analysis
-389,42664649,nested cross-validation
-390,42664649,non-small cell lung cancer (nsclc)
-391,42664649,volatile organic compounds (vocs)
-392,42664614,early detection
-393,42664614,machine learning
-394,42664614,ovarian cancer
-395,42664614,screening
-396,42664122,cancer biomarkers
-397,42664122,cancer recurrence monitoring
-398,42664122,machine learning
-399,42664122,mass spectrometry
-400,42664122,plasma proteomics
-401,42664122,tumor-specific peptides
-402,42662861,artificial intelligence
-403,42662861,colorectal adenocarcinoma
-404,42662861,computational pathology
-405,42662861,digital pathology
-406,42662861,kenya
-407,42662861,low- and middle-income countries
-408,42662861,screening
-409,42662076,crispr dcas9
-410,42662076,tales
-411,42662076,epigenetic mapping
-412,42662076,epigenetic marks
-413,42662076,programmable epigenetic modifiers
-414,42661978,nmr spectroscopy
-415,42661978,pdac biomarkers
-416,42661978,metabolic reprogramming
-417,42661978,pancreatic cancer
-418,42661978,pancreatic cancer metabolomics
-419,42661978,cancer detection
-420,42659836,humans
-421,42659836,colorectal neoplasms
-422,42659836,female
-423,42659836,male
-424,42659836,middle aged
-425,42659836,adenoma
-426,42659836,"biomarkers, tumor"
-427,42659836,aged
-428,42659836,machine learning
-429,42659836,th1 cells
-430,42659836,prospective studies
-431,42659836,flow cytometry
-432,42659836,colonoscopy
-433,42659836,predictive value of tests
-434,42659836,predictive learning models
-435,42659419,humans
-436,42659419,artificial intelligence
-437,42659419,sensitivity and specificity
-438,42659419,mouth neoplasms
-439,42659419,odontogenic cysts
-440,42659419,reproducibility of results
-441,42659419,"carcinoma, squamous cell"
-442,42659419,odontogenic tumors
-443,42659419,"diagnosis, oral"
-444,42652091,carotid atherosclerosis
-445,42652091,causal mediation analysis
-446,42652091,host–microbiome interactions
-447,42652091,intraplaque microbiota
-448,42652091,plaque rupture
-449,42652091,transcriptomics
-450,42651038,ai
-451,42651038,computer vision
-452,42651038,deep learning
-453,42651038,federated learning
-454,42651038,medical imaging
-455,42651038,optimization
-456,42651038,vision transformers
-457,42651023,dwi pitfalls
-458,42651023,apparent diffusion coefficient (adc)
-459,42651023,chondroid tumours
-460,42651023,deep vein thrombosis
-461,42651023,diffusion-weighted imaging (dwi)
-462,42651023,multiparametric mri
-463,42651023,musculoskeletal system
-464,42651023,myxoid tumours
-465,42651023,osteomyelitis
-466,42651023,pathological fractures
-467,42651023,soft tissue abscess
-468,42651023,treatment response
-469,42651023,tumour characterisation
-470,42651023,tumour composition
-471,42651023,vertebral fractures
-472,42650034,artificial intelligence
-473,42650034,breast cancer
-474,42650034,breast lesions
-475,42650034,digital pathology
-476,42649941,ca-125
-477,42649941,complete blood count
-478,42649941,early detection
-479,42649941,ensemble machine learning
-480,42649941,liquid biopsy
-481,42649941,non-invasive screening
-482,42649941,ovarian cancer
-483,42649941,platelet rna
-484,42649941,tumor-educated platelets
-485,42648526,"crispr, cancer hallmarks, machine learning"
-486,42648526,cancer diagnostics
-487,42648526,rna biosensors
-488,42646281,annotation enrichment analysis
-489,42646281,chemical structure
-490,42646281,extreme classification
-491,42646281,graph convolutional neural network
-492,42646281,machine learning
-493,42646281,metabolites
-494,42646281,metabolomics
-495,42646281,multitask classification
-496,42646281,pathway enrichment analysis
-497,42646281,pathways
-498,42645976,breast cancer diagnosis
-499,42645976,computer-aided diagnosis (cad)
-500,42645976,convolutional neural networks (cnns)
-501,42645976,deep learning
-502,42645976,digital mammography
-503,42645976,ensemble learning
-504,42645976,machine learning
-505,42645587,ai algorithms white light
-506,42645587,deep learning
-507,42645587,oral cancer
-508,42645587,oral potentially malignant disorders
-509,42645391,yolov11
-510,42645391,deep learning
-511,42645391,hematology
-512,42645391,leukemia
-513,42645391,object detection
-514,42645391,peripheral blood smear
-515,42645391,white blood cells
-516,42645248,colorimetric detection
-517,42645248,disease diagnosis
-518,42645248,fluorescent sensor arrays
-519,42645248,machine learning
-520,42645248,optical sensing arrays
-521,42645248,surface-enhanced raman scattering
-522,42645063,spectrum-aided visual enhancer (save)
-523,42645063,yolov8
-524,42645063,artificial intelligence
-525,42645063,bladder cancer
-526,42645063,computational optical biosensing
-527,42645063,deep learning
-528,42645063,hyperspectral imaging
-529,42644680,humans
-530,42644680,diabetic retinopathy
-531,42644680,metabolomics
-532,42644680,endothelial cells
-533,42644680,machine learning
-534,42644680,risk factors
-535,42644680,retina
-536,42644680,"cells, cultured"
-537,42644680,glucose
-538,42644680,random forest
-539,42644680,classification algorithms
-540,42644680,boosting machine learning algorithms
-541,42644201,tcga
-542,42644201,bioinformatics
-543,42644201,biomarkers
-544,42644201,early detection
-545,42644201,machine learning
-546,42644201,microrna
-547,42644201,ovarian cancer
-548,42644201,random forest
-549,42643601,dermatomyositis
-550,42643601,epidemiology
-551,42643601,machine learning
-552,42643601,mortality
-553,42643601,neoplasia
-554,42643376,ai-assisted imaging
-555,42643376,feature fusion
-556,42643376,gynecologic cancer
-557,42643376,machine learning
-558,42643376,precision cancer detection
-559,42642817,anxiety
-560,42642817,breast neoplasm
-561,42642817,machine learning
-562,42642817,screening
-563,42642817,self-report
-564,42641935,acute lymphoblastic leukemia
-565,42641935,biomarkers
-566,42641935,diagnosis
-567,42641935,liquid biopsy
-568,42641935,microrna
-569,42641935,minimal residual disease
-570,42641935,pediatric oncology
-571,42641935,prognosis
-572,42638028,cervical cancer
-573,42638028,ferroptosis
-574,42638028,lipid metabolism
-575,42638028,macrophage polarization
-576,42638028,usp1
-577,42637824,breast cancer detection
-578,42637824,dynamic voting
-579,42637824,ensemble learning
-580,42637824,f1-score-based weighting
-581,42637824,heart disease prediction
-582,42637824,medical diagnosis
-583,42637824,multi-class classification
-584,42637824,soft voting
-585,42635633,decision‐guided sensing
-586,42635633,deterministic hotspots
-587,42635633,mesoporous‐shell monolayer architecture
-588,42635633,plasmonic nanostructures
-589,42635633,quantitative sers
-590,42635239,humans
-591,42635239,supervised machine learning
-592,42635239,neoplasm invasiveness
-593,42635239,adenocarcinoma
-594,42635239,"image interpretation, computer-assisted"
-595,42635239,deep learning
-596,42635239,convolutional neural networks
-597,42635239,"image processing, computer-assisted"
-598,42635107,24-hour dietary recall
-599,42635107,ai-ready diet data
-600,42635107,child and adult nutrition
-601,42635107,data-driven outlier detection
-602,42635107,longitudinal diet data
-603,42634120,gastric cancer
-604,42634120,machine learning
-605,42634120,noninvasive diagnosis
-606,42634120,urine
-607,42634120,volatolomics
-608,42633764,biofluids
-609,42633764,biomarkers
-610,42633764,machine learning
-611,42633764,nanomaterials
-612,42633764,non-invasive sensors
-613,42631836,endoscopic ultrasound (eus)
-614,42631836,image segmentation
-615,42631836,neuroendocrine tumors (nets)
-616,42631578,brain neoplasms
-617,42631578,deep learning
-618,42631578,humans
-619,42631578,magnetic resonance imaging
-620,42631578,convolutional neural networks
-621,42625971,artificial intelligence
-622,42625971,cancer recurrence
-623,42625971,closed-loop anesthesia
-624,42625971,hemodynamic monitoring
-625,42625971,machine learning
-626,42625971,onco-anaesthesia
-627,42625971,perioperative medicine
-628,42625971,personalized medicine
-629,42625971,predictive analytics
-630,42625971,surgical oncology
-631,42625963,antenna design
-632,42625963,breast cancer detection
-633,42625963,confocal microwave imaging
-634,42625963,deep learning
-635,42625963,dielectric properties
-636,42625963,image reconstruction
-637,42625963,microwave breast imaging
-638,42625963,microwave tomography
-639,42625963,non-ionizing imaging
-640,42625963,radar-based imaging
-641,42624926,machine learning biomarkers
-642,42624926,oxidative stress
-643,42624926,psmb2
-644,42624926,triple-negative breast cancer
-645,42622519,deep learning
-646,42622519,generative adversarial network
-647,42622519,hilar and mediastinal lymph nodes
-648,42622519,noncontrast ct
-649,42622519,registration-guided gan
-650,42622519,virtual contrast-enhanced ct
+1,42760454,agnor
+2,42760454,breast cancer
+3,42760454,cisplatin
+4,42760454,curcumin
+5,42760454,machine learning
+6,42760454,radiomic features
+7,42760213,artificial intelligence
+8,42760213,clinical decision support systems
+9,42760213,machine learning
+10,42760213,pulmonary medicine
+11,42760213,respiratory tract diseases
+12,42760213,translational medical research
+13,42759314,colon cancer
+14,42759314,laser desorption/ionization
+15,42759314,laser-induced graphene
+16,42759314,machine learning
+17,42759314,metabolomics
+18,42759314,polyethersulfone film
+19,42757342,ai
+20,42757342,biomedclip
+21,42757342,breast cancer
+22,42757342,embed
+23,42757342,transformer
+24,42756160,grad-cam
+25,42756160,ham10000
+26,42756160,ensemble learning
+27,42756160,explainable artificial intelligence
+28,42756160,lime
+29,42756160,occlusion sensitivity
+30,42756160,skin lesion classification
+31,42756160,transfer learning
+32,42755134,13(s)‐hode
+33,42755134,biomarker
+34,42755134,extracellular vesicles
+35,42755134,hepatocellular carcinoma
+36,42755134,liquid biopsy
+37,42755134,machine learning
+38,42755134,oxylipins
+39,42753254,ai
+40,42753254,ai agents
+41,42753254,llms
+42,42753254,rag
+43,42753254,slms
+44,42753254,clinical decision support
+45,42753254,evidence-based medicine
+46,42753254,fine-tuning
+47,42753254,generative ai
+48,42753254,health care
+49,42753254,language models
+50,42753254,large language models
+51,42753254,natural language processing
+52,42753254,posttraining methods
+53,42753254,reinforcement learning
+54,42753035,biomarkers
+55,42753035,fusion genes
+56,42753035,mutation discovery
+57,42753035,next-generation sequencing
+58,42753035,precision oncology
+59,42753035,sarcoma
+60,42753035,tumor heterogeneity
+61,42753000,algorithmic fairness
+62,42753000,data auditing
+63,42753000,dataset readiness
+64,42753000,feature stability
+65,42753000,high‑dimensional biological data
+66,42753000,machine learning
+67,42752986,artificial intelligence
+68,42752986,bladder cancer
+69,42752986,cystoscopy
+70,42752986,large language models
+71,42752986,prompt engineering
+72,42752674,humans
+73,42752674,stomach neoplasms
+74,42752674,graph neural networks
+75,42752674,cadherins
+76,42752674,"antigens, cd"
+77,42752674,tumor suppressor protein p53
+78,42752674,"gene expression regulation, neoplastic"
+79,42752674,computational biology
+80,42752674,adenomatous polyposis coli protein
+81,42752674,mutation
+82,42752674,tumor suppressor proteins
+83,42752674,genetic variation
+84,42752674,deep learning
+85,42752485,classification
+86,42752485,deep learning
+87,42752485,lymphatic metastasis
+88,42752485,telepathology
+89,42752485,transfer machine learning
+90,42750355,cancer early diagnosis
+91,42750355,carbon nanostructures
+92,42750355,mass spectrometry
+93,42750355,metabolite
+94,42750355,thyroid cancer
+95,42750302,artificial intelligence
+96,42750302,endometrial cancer
+97,42750302,forecasting
+98,42750302,global burden of disease
+99,42750302,global health
+100,42750302,machine learning
+101,42748728,biothiols
+102,42748728,"colorimetric,fluorescence"
+103,42748728,machine learning
+104,42748728,sensor array
+105,42748722,colorectal cancer
+106,42748722,extracellular vesicles
+107,42748722,ftir spectroscopy
+108,42748722,feature selection
+109,42748722,leave-one-patient-out cross-validation
+110,42748722,machine learning
+111,42748665,biological age
+112,42748665,data harmonization
+113,42748665,deep learning
+114,42748665,disease prediction
+115,42748665,machine learning
+116,42747870,automated software testing
+117,42747870,bioinformatics software
+118,42747870,biomedical software reliability
+119,42747870,large language model
+120,42747870,retrieval-augmented generation
+121,42747870,test oracle generation
+122,42746785,nanopore sensing
+123,42746785,peptide fingerprinting
+124,42746785,plastic chips
+125,42746785,single‐molecule detection
+126,42746528,embedding comparison
+127,42746528,embedding interpretability
+128,42746528,embedding spaces
+129,42746528,error detection
+130,42746528,foundation models
+131,42746528,molecular biology
+132,42746528,pairwise comparison
+133,42746528,protein language models
+134,42746528,transfer learning
+135,42746528,vector space analysis
+136,42746125,d-dimeromics
+137,42746125,artificial intelligence
+138,42746125,breast cancer
+139,42746125,oncology
+140,42746125,thromboinflammation
+141,42745967,atherogenic index of plasma
+142,42745967,explainable machine learning
+143,42745967,pulmonary nodule
+144,42745967,systemic inflammation
+145,42745967,systemic inflammation response index
+146,42745967,systems endocrinology
+147,42745835,cervical cancer
+148,42745835,early detection
+149,42745835,machine learning
+150,42745835,patients’ survival
+151,42745835,survival analysis
+152,42745060,artificial intelligence
+153,42745060,deep learning
+154,42745060,head and neck surgery
+155,42745060,laryngology
+156,42745060,machine learning
+157,42745060,otolaryngology
+158,42745060,otology
+159,42745060,rhinology
+160,42743162,humans
+161,42743162,"spheroids, cellular"
+162,42743162,necrosis
+163,42743162,pancreatic neoplasms
+164,42743162,machine learning
+165,42743162,colorectal neoplasms
+166,42743162,"cell line, tumor"
+167,42743162,ht29 cells
+168,42743162,predictive learning models
+169,42741094,apparent diffusion coefficient
+170,42741094,diagnostic support
+171,42741094,machine learning
+172,42741094,magnetic resonance imaging
+173,42741094,prostate cancer
+174,42741094,radiomics
+175,42739174,shap
+176,42739174,breast cancer
+177,42739174,decision curve analysis
+178,42739174,gradient boosting
+179,42739174,locally advanced breast cancer
+180,42739174,machine learning
+181,42739174,mammography
+182,42739174,preoperative risk stratification
+183,42738344,trus
+184,42738344,clinically significant prostate cancer
+185,42738344,follow-up
+186,42738344,machine learning
+187,42738344,multiparametric mri
+188,42738344,negative biopsy
+189,42738344,prediction model
+190,42738344,prostate cancer
+191,42738344,radiomics
+192,42738315,artificial intelligence
+193,42738315,bone metastasis
+194,42738315,machine learning
+195,42738315,magnetic resonance imaging
+196,42738258,5-year survival prediction
+197,42738258,breast cancer
+198,42738258,machine learning models
+199,42738258,meta-analysis
+200,42735557,breath analysis
+201,42735557,electronic nose
+202,42735557,feature importance
+203,42735557,machine learning
+204,42735557,nested cross-validation
+205,42735557,volatile organic compounds
+206,42735168,humans
+207,42735168,breast neoplasms
+208,42735168,"ultrasonography, mammary"
+209,42735168,female
+210,42735168,deep learning
+211,42735168,"image interpretation, computer-assisted"
+212,42735168,breast
+213,42735168,algorithms
+214,42734869,biomarkers
+215,42734869,dysbiosis
+216,42734869,early detection
+217,42734869,gastric cancer
+218,42734869,microbiome
+219,42734762,alkaline phosphatase staining
+220,42734762,automated image analysis
+221,42734762,colony morphology
+222,42734762,embryonic stem cells
+223,42734762,high-content screening
+224,42734762,image analysis
+225,42734762,machine learning
+226,42734762,morphometric profiling
+227,42734762,phenotypic heterogeneity
+228,42734762,pluripotency
+229,42734762,quantitative imaging
+230,42734518,matrix metalloproteinase inhibitors
+231,42734518,matrix metalloproteinase 12
+232,42734518,deep learning
+233,42734518,drug discovery
+234,42734518,structure-activity relationship
+235,42733285,high‐grade serous ovarian cancer
+236,42733285,low‐grade serous ovarian cancer
+237,42733285,radiomics
+238,42733285,ultrasonography
+239,42733055,lymphatic metastasis
+240,42733055,humans
+241,42733055,multiple-instance learning algorithms
+242,42733055,lymph nodes
+243,42733055,neoplasms
+244,42733055,artificial intelligence
+245,42733055,convolutional neural networks
+246,42733055,supervised machine learning
+247,42732867,artificial intelligence
+248,42732867,cancer
+249,42732867,exosomes
+250,42732867,extracellular vesicles
+251,42732867,"raman spectroscopy, surface enhanced raman spectroscopy"
+252,42732249,ai software validation
+253,42732249,her2 scoring
+254,42732249,cancer screening
+255,42732249,histopathology
+256,42732249,tumor segmentation
+257,42731878,adenocarcinoma
+258,42731878,biomarker
+259,42731878,computed tomography
+260,42731878,immunotherapy
+261,42731878,tumor microenvironment - tme
+262,42731152,biosample
+263,42731152,multilayer perceptron (mlp)
+264,42731152,oral cancer detection
+265,42731152,raman spectroscopy
+266,42731152,random forest (rf)
+267,42731152,support vector machines (svm)
+268,42731050,raman spectroscopy
+269,42731050,t cell exhaustion
+270,42731050,biosensing
+271,42731050,chronic disease
+272,42731050,immunophenotyping
+273,42731050,machine learning
+274,42729810,raman spectroscopy
+275,42729810,biochemical fingerprint
+276,42729810,intraoperative diagnosis
+277,42729810,sentinel lymph node biopsy
+278,42729810,surface-enhanced raman spectroscopy
+279,42729677,artificial intelligence
+280,42729677,cancer diagnosis
+281,42729677,cancer therapy
+282,42729677,photodynamic diagnosis
+283,42729677,photodynamic therapy
+284,42729677,photosensitizer
+285,42729059,ccna2
+286,42729059,pi3k/akt signaling
+287,42729059,machine learning (ml)
+288,42729059,prostate adenocarcinoma (prad)
+289,42729059,single-cell sequencing
+290,42727528,artificial intelligence
+291,42727528,brain tumours
+292,42727528,clinical decision support
+293,42727528,digital pathology
+294,42727528,glioblastoma
+295,42727528,multimodal data integration
+296,42727528,multiomics
+297,42727528,precision oncology
+298,42727032,humans
+299,42727032,melanoma
+300,42727032,machine learning
+301,42727032,"asia, eastern"
+302,42727032,aged
+303,42727032,female
+304,42727032,male
+305,42727032,middle aged
+306,42727032,"aged, 80 and over"
+307,42727032,skin neoplasms
+308,42726150,cell-free dna
+309,42726150,dna methylation
+310,42726150,early detection
+311,42726150,ovarian cancer
+312,42726150,screening
+313,42725200,artificial intelligence
+314,42725200,deep learning
+315,42725200,digital pathology
+316,42725200,endometrial cancer
+317,42725200,machine learning
+318,42725200,precision oncology
+319,42725200,prognostic prediction
+320,42725200,radiomics
+321,42725200,risk stratification
+322,42724740,lysine β-hydroxybutyrylation (kbhb)
+323,42724740,esophageal squamous cell carcinoma (escc)
+324,42724740,machine learning
+325,42724740,single-cell rna sequencing
+326,42724740,tumor heterogeneity
+327,42724581,dna methylation
+328,42724581,cell-free dna
+329,42724581,early detection
+330,42724581,epigenetics
+331,42724581,liquid biopsy
+332,42724581,lung cancer
+333,42724581,machine learning
+334,42724581,minimal residual disease
+335,42724354,radiomics
+336,42724354,anaplastic lymphoma kinase (alk)
+337,42724354,machine learning (ml)
+338,42724354,non-small cell lung cancer (nsclc)
+339,42724148,dna vaccines
+340,42724148,dendritic cell vaccines
+341,42724148,immune checkpoint inhibitors
+342,42724148,mrna vaccines
+343,42724148,melanoma
+344,42724148,peptide-based vaccines
+345,42724148,tumor associated antigens
+346,42724148,tumor specific antigens
+347,42724148,viral vector vaccines
+348,42722659,humans
+349,42722659,deep learning
+350,42722659,magnetic resonance imaging
+351,42722659,neoplasm staging
+352,42722659,neoplasm grading
+353,42722659,female
+354,42722659,glioma
+355,42722659,roc curve
+356,42722659,breast neoplasms
+357,42722659,liver neoplasms
+358,42722659,nasopharyngeal neoplasms
+359,42722659,urinary bladder neoplasms
+360,42722659,neoplasms
+361,42722659,"image interpretation, computer-assisted"
+362,42721858,deep learning
+363,42721858,generative ai
+364,42721858,neoantigen vaccine design
+365,42721858,protein language models
+366,42721858,breast cancer immunotherapy
+367,42719871,cancer detection
+368,42719871,circulating tumor cells
+369,42719871,convolutional neural network
+370,42719871,diffuse in vivo flow cytometry
+371,42719871,machine learning
+372,42719871,signal processing
+373,42719702,cfdna fragmentomics
+374,42719702,circulating tumour dna
+375,42719702,early cancer detection
+376,42719702,early-onset colorectal cancer
+377,42719702,liquid biopsy
+378,42719702,long-read sequencing
+379,42719702,machine learning
+380,42718557,biomarkers
+381,42718557,cell population data
+382,42718557,diagnostic value
+383,42718557,lung cancer
+384,42718557,machine learning
+385,42716689,epidemiology
+386,42716689,hiv & aids
+387,42716689,machine learning
+388,42716689,methods
+389,42716689,statistics & research methods
+390,42715535,beverages
+391,42715535,deep learning
+392,42715535,humans
+393,42715535,food
+394,42715535,marketing
+395,42715535,digital media
+396,42715535,algorithms
+397,42715535,artificial intelligence
+398,42712103,2.5d deep learning
+399,42712103,p53 mutation
+400,42712103,dynamic contrast-enhanced mri
+401,42712103,hepatocellular carcinoma
+402,42711648,breast cancer recurrence
+403,42711648,clinical report analysis
+404,42711648,mixture of experts
+405,42711648,multimodal deep learning
+406,42711648,radiomics
+407,42711648,recurrence risk prediction
+408,42711648,ultrasound imaging
+409,42709940,computed tomography
+410,42709940,deep learning
+411,42709940,natural language processing
+412,42709940,neoplasm metastasis
+413,42709940,neoplasm recurrence
+414,42709940,radiology information systems
+415,42709940,retrospective studies
+416,42709940,uncertainty
+417,42709893,female
+418,42709893,humans
+419,42709893,breast neoplasms
+420,42709893,computational biology
+421,42709893,deep learning
+422,42709893,graph neural networks
+423,42709893,spatial transcriptomics
+424,42709362,artificial intelligence
+425,42709362,magnetic resonance imaging
+426,42709362,neural networks (computer)
+427,42709362,periphereal nervous system dieseases
+428,42709362,sciatic neuropathy
+429,42708715,exosomes
+430,42708715,machine learning
+431,42708715,humans
+432,42708715,surface plasmon resonance
+433,42708715,microfluidic analytical techniques
+434,42708715,gold
+435,42708715,neoplasm metastasis
+436,42708715,tumor microenvironment
+437,42708715,coculture techniques
+438,42707855,artificial intelligence
+439,42707855,electronic health records
+440,42707855,explainable artificial intelligence
+441,42707855,febrile neutropenia
+442,42707855,machine learning
+443,42707855,onco-critical care
+444,42707855,prognostication
+445,42707855,sepsis
+446,42707118,artificial intelligence
+447,42707118,bone metastases
+448,42707118,deep learning
+449,42707118,machine learning
+450,42707118,meta-analysis
+451,42707118,radiomics
+452,42707118,systematic review
+453,42706535,colonoscopy
+454,42706535,colorectal neoplasms
+455,42706535,decision support systems
+456,42706535,external validation
+457,42706535,fecal immunochemical tests
+458,42706535,machine learning
+459,42706535,retrospective cohort
+460,42706535,triage
+461,42702370,cancer
+462,42702370,circrna
+463,42702370,lncrna
+464,42702370,machine learning
+465,42702370,mirna
+466,42702370,non-coding rna
+467,42702370,pirna
+468,42699731,anticoagulants
+469,42699731,bleeding
+470,42699731,neoplasms
+471,42699731,predictive learning models
+472,42699731,risk factors
+473,42696953,aggregation-induced emission
+474,42696953,biosensor
+475,42696953,carcinoembryonic antigen
+476,42696953,electrochemiluminescence
+477,42696681,humans
+478,42696681,deep learning
+479,42696681,lung neoplasms
+480,42696681,female
+481,42696681,male
+482,42696681,body composition
+483,42696681,"tomography, x-ray computed"
+484,42696681,prognosis
+485,42696681,early detection of cancer
+486,42696681,middle aged
+487,42696681,aged
+488,42695556,anomaly detection
+489,42695556,clinical‐state validation
+490,42695556,functional connectivity
+491,42695556,glioma
+492,42695556,machine learning
+493,42695556,resting‐state fmri
+494,42695556,structural connectivity
+495,42694488,alzheimer’s disease
+496,42694488,comorbid gene study
+497,42694488,interleukin-11
+498,42694488,machine learning
+499,42694488,prostate cancer
+500,42692900,extracellular vesicles
+501,42692900,glioma
+502,42692900,liquid biopsy
+503,42692900,machine learning
+504,42692900,multi-omics
+505,42691091,humans
+506,42691091,lung neoplasms
+507,42691091,prediction algorithms
+508,42691091,life style
+509,42691091,boosting machine learning algorithms
+510,42691091,predictive learning models
+511,42691091,risk assessment
+512,42691091,bayes theorem
+513,42691091,classification algorithms
+514,42691091,support vector machine
+515,42691091,ensemble learning
+516,42691091,risk factors
+517,42691064,deep learning
+518,42691064,humans
+519,42691064,colorectal neoplasms
+520,42691064,convolutional neural networks
+521,42691064,"neural networks, computer"
+522,42690850,biomarkers
+523,42690850,lipids
+524,42690850,mass spectrometry
+525,42690850,metabolic profiling
+526,42690850,orbitrap
+527,42688382,circulating tumor dna (ctdna)
+528,42688382,gastroesaophageal cancer
+529,42688382,minimal residual disease (mrd)
+530,42688382,perioperative setting
+531,42688024,llm
+532,42688024,artificial intelligence
+533,42688024,cancer
+534,42688024,cancer diagnostics
+535,42688024,cancer treatment
+536,42688024,guideline
+537,42688024,machine learning
+538,42688024,tumour board
+539,42686798,and prediction accuracy
+540,42686798,bilstm with attention mechanism
+541,42686798,data imbalance handling
+542,42686798,deep learning in healthcare
+543,42686798,lung cancer detection
+544,42686798,overfitting mitigation
+545,42686798,textual clinical data
+546,42686798,transformer-based models
+547,42685691,cp: cancer biology
+548,42685691,cp: computational biology
+549,42685691,dna damage
+550,42685691,computer vision
+551,42685691,genomic instability
+552,42685691,genotoxins
+553,42685691,immunofluorescence
+554,42685691,machine learning
+555,42685691,micronuclei
+556,42685691,microscopy
+557,42685691,object segmentation
+558,42685611,artificial intelligence
+559,42685611,biomarker discovery
+560,42685611,cancer diagnosis
+561,42685611,cancer research
+562,42685611,digital twins
+563,42685611,precision oncology
+564,42685313,dna methylation
+565,42685313,circulating cell-free dna (cfdna)
+566,42685313,multi-cancer classification
+567,42685313,non-invasive cancer detection
+568,42685313,transfer learning
+569,42685313,transformer models
+570,42685054,radiomics
+571,42685054,rectal neoplasms
+572,42685054,humans
+573,42685054,lymphatic metastasis
+574,42685054,magnetic resonance imaging
+575,42685054,retrospective studies
+576,42685054,female
+577,42685054,male
+578,42685054,middle aged
+579,42685054,lymph nodes
+580,42685054,aged
+581,42685054,neoadjuvant therapy
+582,42685054,adipose tissue
+583,42685054,rectum
+584,42685054,neoplasm invasiveness
+585,42684409,cancer
+586,42684409,cancer screening
+587,42684409,health communication
+588,42684409,misinformation
+589,42684409,social media
+590,42684281,machine learning
+591,42684281,prostate cancer
+592,42684281,support vector machine algorithm
+593,42684281,transrectal ultrasound
+594,42684194,artificial intelligence
+595,42684194,cholangiocarcinoma
+596,42684194,deep learning
+597,42684194,diagnostic imaging
+598,42684194,digital pathology
+599,42684194,hepatocellular carcinoma
+600,42684194,precision medicine
+601,42683911,breast cancer
+602,42683911,computational statistics
+603,42683911,machine learning
+604,42683911,mass spectrometry imaging
+605,42683911,pseudotime
+606,42682041,bladder cancer
+607,42682041,artificial intelligence
+608,42682041,cystoscopy
+609,42682041,imaging
+610,42682041,machine learning
+611,42681533,bc
+612,42681533,biomarker
+613,42681533,llm
+614,42681533,ncrna
+615,42681532,aardiovascular diseases
+616,42681532,atrial fibrillation
+617,42681532,bioinformatics approach
+618,42681532,machine learning
+619,42681532,mirna profiling
+620,42681525,autoencoder
+621,42681525,biomarker
+622,42681525,machine learning
+623,42681525,multi-omics analysis
+624,42681525,prognosis
