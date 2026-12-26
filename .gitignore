@@ -1,4 +1,13 @@
+# Secrets
 .env
+
+# Python
 __pycache__/
 *.pyc
-config.py
+.venv/
+.pytest_cache/
+
+# New raw snapshots stay local. The ones already committed are samples.
+raw_data/*.json
+
+.DS_Store

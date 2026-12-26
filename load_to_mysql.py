@@ -4,7 +4,8 @@ LOAD STEP - Insert clean data into MySQL
 Reads clean CSVs from clean_data/ and upserts them into MySQL.
 Credentials are loaded from .env - never hardcoded.
 
-Uses INSERT IGNORE so re-running is safe (won't duplicate records).
+Uses INSERT IGNORE plus the unique keys in sql/schema.sql, so re-running is
+safe and never duplicates articles, authors or keywords.
 
 BEFORE RUNNING:
   1. MySQL must be running
@@ -14,6 +15,7 @@ BEFORE RUNNING:
 
 import csv
 import os
+import sys
 
 from config import CLEAN_DATA_DIR, DB_CONFIG
 
@@ -22,12 +24,12 @@ try:
 except ImportError:
     print("ERROR: mysql-connector-python not installed!")
     print("Run: pip install mysql-connector-python")
-    exit(1)
+    sys.exit(1)
 
 
 def load_articles(cursor):
     """Load articles.csv into the articles table. Skips existing PMIDs."""
-    with open(os.path.join(CLEAN_DATA_DIR, "articles.csv"), "r") as f:
+    with open(os.path.join(CLEAN_DATA_DIR, "articles.csv"), "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         count = 0
         for row in reader:
@@ -39,7 +41,7 @@ def load_articles(cursor):
                 row["title"],
                 row["abstract"],
                 row["journal"],
-                row["pub_date"],
+                row["pub_date"] or None,
                 row["doi"] or None
             ))
             count += cursor.rowcount  # rowcount = 0 if IGNORE fired
@@ -50,7 +52,7 @@ def load_articles(cursor):
 
 def load_authors(cursor):
     """Load authors.csv into the authors table."""
-    with open(os.path.join(CLEAN_DATA_DIR, "authors.csv"), "r") as f:
+    with open(os.path.join(CLEAN_DATA_DIR, "authors.csv"), "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         count = 0
         for row in reader:
@@ -71,7 +73,7 @@ def load_authors(cursor):
 
 def load_keywords(cursor):
     """Load keywords.csv into the keywords table."""
-    with open(os.path.join(CLEAN_DATA_DIR, "keywords.csv"), "r") as f:
+    with open(os.path.join(CLEAN_DATA_DIR, "keywords.csv"), "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         count = 0
         for row in reader:
@@ -104,7 +106,7 @@ if __name__ == "__main__":
         print("  1. Is MySQL running?")
         print("  2. Check MYSQL_* values in your .env file")
         print("  3. Did you run sql/schema.sql first?")
-        exit(1)
+        sys.exit(1)
 
     try:
         print("\nLoading data into MySQL...")
@@ -114,12 +116,13 @@ if __name__ == "__main__":
 
         conn.commit()
         print("\n[LOAD] All data committed successfully!")
-        print("[LOAD] Open MySQL Workbench and run sql/practice_queries.sql")
+        print("[LOAD] Open MySQL Workbench and run sql/analysis_queries.sql")
 
     except Exception as e:
         conn.rollback()
         print(f"\n[LOAD] Error: {e}")
         print("All changes rolled back.")
+        sys.exit(1)
 
     finally:
         cursor.close()

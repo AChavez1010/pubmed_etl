@@ -37,7 +37,7 @@ It lives in your project folder but is **NEVER committed to GitHub**.
 
 ```
 # .env
-DB_HOST=pubmed-etl.mysql.database.azure.com
+DB_HOST=your-server.mysql.database.azure.com
 DB_USER=adminuser
 DB_PASSWORD=supersecretpassword123
 DB_NAME=pubmed_etl
@@ -97,7 +97,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-host = os.getenv("DB_HOST")       # grabs "pubmed-etl.mysql.database.azure.com"
+host = os.getenv("DB_HOST")       # grabs "your-server.mysql.database.azure.com"
 password = os.getenv("DB_PASSWORD")  # grabs "supersecretpassword123"
 ```
 
@@ -111,7 +111,7 @@ const host = process.env.DB_HOST;
 host = os.getenv("DB_HOST")
 ```
 
-💡 **Simple Version:** `os.getenv()` says "go get that shit from the env" — and that's exactly right. It reaches in and grabs it by name.
+💡 **Simple Version:** `os.getenv()` says "go get that from the env". It reaches in and grabs it by name.
 
 ---
 
@@ -215,7 +215,7 @@ Every other file imports from config.py.
 ### What is INSERT IGNORE?
 
 When loading data into MySQL, `INSERT IGNORE` skips a row if it already exists.
-This makes the pipeline safe to re-run without duplicating data.
+Together with a unique key on each table, this makes the pipeline safe to re-run without duplicating data.
 
 ### What is a Foreign Key?
 
@@ -275,7 +275,7 @@ All 3 linked by `pmid` (foreign key). One article → many authors, many keyword
 ## Azure Setup
 
 - Service: Azure Database for MySQL Flexible Server (B1MS free tier)
-- Endpoint: `pubmed-etl.mysql.database.azure.com`
+- Endpoint: `your-server.mysql.database.azure.com`
 - SSL: automatically enabled
 - Firewall: whitelist your IP — update it when your home IP changes
 

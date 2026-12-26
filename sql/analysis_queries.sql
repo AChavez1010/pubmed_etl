@@ -1,8 +1,8 @@
 -- ============================================================
--- PUBMED ETL - SQL PRACTICE QUERIES
+-- PUBMED ETL - ANALYSIS QUERIES
 -- ============================================================
 -- Run these in MySQL Workbench after loading your data.
--- These cover the TOP SQL concepts for your CTO interview.
+-- They go from simple lookups to joins, grouping and subqueries.
 --
 -- REMEMBER the execution order:
 --   FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
@@ -41,11 +41,10 @@ SELECT COUNT(*) AS total_articles FROM articles;
 
 
 -- ============================================================
--- LEVEL 2: JOINs (The #1 Interview Question)
+-- LEVEL 2: JOINs
 -- ============================================================
 
 -- Q7: Get articles WITH their authors (INNER JOIN)
--- This is like joining campaigns with clients on campaign_id
 SELECT
     a.title,
     a.journal,
@@ -64,7 +63,6 @@ INNER JOIN keywords k ON a.pmid = k.pmid
 ORDER BY a.title;
 
 -- Q9: FULL picture - articles + authors + keywords (double JOIN!)
--- This is like: campaign_source + client_info + case_details
 SELECT
     a.title,
     a.journal,
@@ -139,7 +137,7 @@ GROUP BY journal
 HAVING COUNT(*) > 1;
 
 -- Q16: Authors who contributed to more than 1 article
--- This finds your "power researchers" - like finding your top clients
+-- This finds your "power researchers"
 SELECT
     au.first_name,
     au.last_name,
@@ -178,11 +176,10 @@ WHERE pub_date = (SELECT MAX(pub_date) FROM articles);
 
 
 -- ============================================================
--- LEVEL 6: REAL-WORLD INTERVIEW SCENARIOS
+-- LEVEL 6: REAL-WORLD SCENARIOS
 -- ============================================================
 
 -- SCENARIO 1: "Find the top 3 most prolific authors"
--- (Like: find top 3 campaign sources by deal count)
 SELECT
     au.first_name,
     au.last_name,
@@ -194,7 +191,6 @@ ORDER BY total_articles DESC
 LIMIT 3;
 
 -- SCENARIO 2: "Which keywords appear in articles from The Lancet?"
--- (Like: what campaign sources are associated with closed deals?)
 SELECT DISTINCT
     k.keyword,
     a.journal
@@ -204,7 +200,6 @@ WHERE a.journal = 'The Lancet'
 ORDER BY k.keyword;
 
 -- SCENARIO 3: "Give me a full research report card for Sarah Chen"
--- (Like: give me full client journey from campaign to case status)
 SELECT
     au.first_name,
     au.last_name,
@@ -220,7 +215,6 @@ GROUP BY au.first_name, au.last_name, a.title, a.journal, a.pub_date
 ORDER BY a.pub_date DESC;
 
 -- SCENARIO 4: "Monthly publication breakdown"
--- (Like: monthly lead/deal breakdown by campaign)
 SELECT
     DATE_FORMAT(pub_date, '%Y-%m') AS pub_month,
     COUNT(*) AS articles_published,
@@ -231,7 +225,7 @@ ORDER BY pub_month;
 
 
 -- ============================================================
--- BONUS: Questions the CTO might ask you to write live
+-- BONUS: Data quality check
 -- ============================================================
 
 -- "Write a query to find articles that have no keywords"

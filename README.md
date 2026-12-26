@@ -1,68 +1,119 @@
 # PubMed ETL Pipeline
 
-A complete ETL (Extract, Transform, Load) pipeline that pulls medical research data from PubMed, cleans it, and loads it into MySQL for analysis.
+A Python pipeline that pulls medical research papers from [PubMed](https://pubmed.ncbi.nlm.nih.gov/), cleans them, and loads them into a relational MySQL database that is ready for SQL analysis or a Power BI dashboard.
 
-## Architecture
+**Stack:** Python, pandas, Biopython (NCBI Entrez API), MySQL, pytest
 
-```
-DATA SOURCE          EXTRACT           DATA LAKE          TRANSFORM         DATABASE           VISUALIZATION
-┌──────────┐      ┌───────────┐      ┌────────────┐     ┌───────────┐     ┌────────────┐     ┌───────────┐
-│ PubMed   │ ──→  │  Python   │ ──→  │ raw_data/  │ ──→ │  Python   │ ──→ │   MySQL    │ ──→ │ Power BI  │
-│ API      │      │  scripts  │      │ (JSON)     │     │  + pandas │     │  (clean    │     │ dashboards│
-└──────────┘      └───────────┘      └────────────┘     └───────────┘     │   tables)  │     └───────────┘
-                                                                          └────────────┘
-                  extract.py          Azure Data Lake    transform.py      Azure DB       Connect MySQL
-                                      (simulated)                          for MySQL      as data source
+```mermaid
+flowchart LR
+    A[PubMed API] -->|extract.py| B[(raw_data<br/>timestamped JSON)]
+    B -->|transform.py| C[(clean_data<br/>CSV)]
+    C -->|load_to_mysql.py| D[(MySQL)]
+    D --> E[SQL / Power BI]
 ```
 
-## Project Structure
+## What it does
 
-```
-pubmed_etl/
-├── extract.py           # Step 1: Pull raw data from PubMed
-├── transform.py         # Step 2: Clean data with pandas
-├── load_to_mysql.py     # Step 3: Load into MySQL
-├── raw_data/            # "Data Lake" - raw untouched data
-├── clean_data/          # Transformed CSVs ready for MySQL
-└── sql/
-    ├── schema.sql           # Database + table creation
-    └── practice_queries.sql # SQL practice for interview prep
+1. **Extract.** Searches PubMed for any topic, fetches the records in batches within NCBI's rate limits, and saves an untouched JSON snapshot. Raw data is never edited, so every result can be reproduced.
+2. **Transform.** Removes duplicates, fills missing values, standardizes dates and text, then splits the nested records into three linked tables.
+3. **Load.** Inserts everything in one transaction. Any error rolls the whole load back, and running it twice never creates duplicates.
+
+The sample data in this repo comes from the search "machine learning cancer detection":
+
+| Articles | Authors | Keywords | Journals |
+| --- | --- | --- | --- |
+| 100 | 684 | 624 | 72 |
+
+## Data model
+
+```mermaid
+erDiagram
+    ARTICLES ||--o{ AUTHORS : "written by"
+    ARTICLES ||--o{ KEYWORDS : "tagged with"
+    ARTICLES {
+        varchar pmid PK
+        varchar title
+        text abstract
+        varchar journal
+        date pub_date
+        varchar doi
+    }
+    AUTHORS {
+        int author_id PK
+        varchar pmid FK
+        varchar first_name
+        varchar last_name
+        text affiliation
+    }
+    KEYWORDS {
+        int keyword_id PK
+        varchar pmid FK
+        varchar keyword
+    }
 ```
 
-## How to Run
+## Run it
+
+You need Python 3.11+ and a MySQL server.
 
 ```bash
-# Step 1: Extract raw data
-python extract.py
-
-# Step 2: Transform and clean
-python transform.py
-
-# Step 3: Create MySQL tables (run in MySQL Workbench)
-# Open sql/schema.sql and execute
-
-# Step 4: Load data into MySQL
-# First update DB_CONFIG in load_to_mysql.py with your password
-pip install mysql-connector-python
-python load_to_mysql.py
-
-# Step 5: Practice SQL queries
-# Open sql/practice_queries.sql in MySQL Workbench and run
+git clone https://github.com/AChavez1010/pubmed_etl.git
+cd pubmed_etl
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # add your email and MySQL login
 ```
 
-## Tables
+Create the tables (this drops any existing copies first), then run all three steps:
 
-| Table    | Description                    | Key Field                      |
-| -------- | ------------------------------ | ------------------------------ |
-| articles | Main table - research articles | pmid (PRIMARY KEY)             |
-| authors  | Author details per article     | pmid (FOREIGN KEY → articles) |
-| keywords | Keywords per article           | pmid (FOREIGN KEY → articles) |
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS pubmed_schema CHARACTER SET utf8mb4"
+mysql -u root -p pubmed_schema < sql/schema.sql
+python run_pipeline.py
+```
 
-## Data Quality Checks (Transform Step)
+To try it without calling PubMed, run `python transform.py` and `python load_to_mysql.py`. They use the sample data already in the repo.
 
-- Duplicate PMID removal
-- Null/missing value handling
-- Date format standardization
-- Text casing normalization
-- Whitespace cleanup
-- Author deduplication within articles
+Change `PUBMED_QUERY` in `.env` to study a different topic.
+
+## Ask it questions
+
+[`sql/analysis_queries.sql`](sql/analysis_queries.sql) goes from simple lookups to joins, grouping and subqueries. For example, the most common keywords:
+
+```sql
+SELECT keyword, COUNT(*) AS frequency
+FROM keywords
+GROUP BY keyword
+ORDER BY frequency DESC
+LIMIT 3;
+```
+
+| keyword | frequency |
+| --- | --- |
+| machine learning | 42 |
+| artificial intelligence | 19 |
+| deep learning | 16 |
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+The tests cover date parsing, deduplication, missing values and keeping the three tables linked. They need no network or database.
+
+## Project layout
+
+```
+extract.py            Step 1: PubMed to raw JSON
+transform.py          Step 2: raw JSON to clean CSVs
+load_to_mysql.py      Step 3: clean CSVs to MySQL
+run_pipeline.py       All three steps in one go
+config.py             Settings, read from .env
+sql/                  Schema and analysis queries
+tests/                Unit tests
+docs/                 Step-by-step guide and learning notes
+```
+
+Article records come from PubMed, a service of the U.S. National Library of Medicine. Abstracts belong to their authors and publishers.
