@@ -2,8 +2,7 @@
 
 **Series:** SOP #1 of N (SQL, Python, Power BI, and MCP server guides follow this one)
 **System:** A local ETL pipeline that pulls research articles from PubMed, cleans them with pandas, loads them into MySQL, and visualizes them in Power BI.
-**Owner:** soicychavez@outlook.com
-**Location:** `/Users/alexchavez/Desktop/pubmed_etl/`
+**Owner:** Alex Chavez
 
 ---
 
@@ -172,7 +171,7 @@ CREATE TABLE articles (
     title VARCHAR(500) NOT NULL,
     abstract TEXT,
     journal VARCHAR(200) NOT NULL,
-    pub_date DATE NOT NULL,
+    pub_date DATE,
     doi VARCHAR(100)
 );
 
@@ -181,7 +180,8 @@ CREATE TABLE authors (
     pmid VARCHAR(20) NOT NULL,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
-    affiliation VARCHAR(300),
+    affiliation TEXT,
+    UNIQUE KEY uq_author (pmid, first_name, last_name),
     FOREIGN KEY (pmid) REFERENCES articles(pmid) ON DELETE CASCADE
 );
 
@@ -189,6 +189,7 @@ CREATE TABLE keywords (
     keyword_id INT PRIMARY KEY AUTO_INCREMENT,
     pmid VARCHAR(20) NOT NULL,
     keyword VARCHAR(200) NOT NULL,
+    UNIQUE KEY uq_keyword (pmid, keyword),
     FOREIGN KEY (pmid) REFERENCES articles(pmid) ON DELETE CASCADE
 );
 ```
@@ -240,7 +241,7 @@ VALUES (%s, %s, %s, %s, %s, %s)
 
 Because `pmid` is the `PRIMARY KEY` on `articles`, a plain `INSERT` would throw a duplicate-key error on re-run. `INSERT IGNORE` instead **silently skips** any row whose primary key already exists, and MySQL sets `cursor.rowcount` to `0` for skipped rows (which is how `load_articles()` counts only genuinely *new* inserts). This makes **re-running `load_to_mysql.py` completely safe** — run it once, run it ten times, you'll never get duplicate articles.
 
-⚠️ **Watch out:** `authors` and `keywords` don't have a natural unique constraint (their PK is the auto-increment ID, not `pmid` + name/keyword), so `INSERT IGNORE` there is really only protecting against literal duplicate rows across separate `load_to_mysql.py` runs *of the same CSV*. If you re-run `transform.py` and get a differently-ordered but same-content CSV, `INSERT IGNORE` on authors/keywords won't catch semantic dupes the way it does for `articles`. In practice this pipeline is used with one raw file → one transform → one load, so it isn't an issue day to day — just don't assume authors/keywords have the same hard duplicate protection as articles.
+`authors` and `keywords` use an auto-increment ID as their primary key, so on its own `INSERT IGNORE` would add them again on every run. The unique keys `uq_author` (`pmid`, `first_name`, `last_name`) and `uq_keyword` (`pmid`, `keyword`) are what stop that.
 
 ### 🔑 Security note
 
@@ -359,7 +360,7 @@ This calls, in order: `extract_to_data_lake()` → `load_raw_data()` + `transfor
 **CSVs have `author_id`/`keyword_id` columns but MySQL's IDs don't match them:**
 - This is expected, not a bug. `transform.py` generates its own sequential IDs for internal bookkeeping during cleaning, but `load_to_mysql.py`'s `INSERT` statements never reference `author_id`/`keyword_id` — MySQL's `AUTO_INCREMENT` assigns the real IDs at insert time. Don't try to cross-reference the CSV's ID column with what ends up in MySQL.
 
-**Re-ran the pipeline and got duplicate rows anyway:**
-- `articles` is protected by `INSERT IGNORE` + PMID primary key — true duplicates there are impossible. `authors`/`keywords` only dedup within a single load's CSV content (see Section 4) — if you suspect drift, it's safest to re-run the full pipeline from a fresh `extract.py` snapshot rather than mixing CSVs from different transform runs.
+**Re-ran the pipeline and got duplicate authors or keywords:**
+- The database was created with an older `sql/schema.sql` that had no unique keys on those tables. Run the current `sql/schema.sql` again (it drops and recreates the tables), then load.
 
 💡 **The Simple Version:** Run each stage on its own while developing/debugging; use `run_pipeline.py` once everything's stable and you just want fresh data end to end.

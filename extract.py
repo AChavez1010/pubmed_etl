@@ -1,14 +1,10 @@
 """
-*EXTRACT STEP - Pull raw data from PubMed API*
-=============================================
-! Fetches real articles from PubMed using Biopython's Entrez module !
+EXTRACT STEP - Pull raw data from the PubMed API
+================================================
+Fetches real articles from PubMed using Biopython's Entrez module and saves
+them to raw_data/ (our "data lake") as a timestamped JSON file.
 
-Saves raw data to component raw_data which acts as (our data lake) as timestamped JSON | 
-
-! We NEVER modify raw data. It's our original backup.  
-
-* configuration = we need this shit in order so pull and extract the data from PubMed API * 
-S* these are the KEYS we need in our config which is pulling from the .env file *
+Raw data is never modified. It is the original copy we can always go back to.
 
 Config via .env file:   
   PUBMED_API_KEY      - Your NCBI API key (higher rate limits: 10 req/s vs 3)
@@ -22,13 +18,21 @@ Config via .env file:
 """
 import json
 import os
+import re
 import time
 from datetime import datetime
+
 from Bio import Entrez
 
 from config import (
-    PUBMED_API_KEY, PUBMED_EMAIL, PUBMED_QUERY,
-    MAX_RESULTS, BATCH_SIZE, KEYWORD_CAP, BATCH_SLEEP_SEC, RAW_DATA_DIR,
+    BATCH_SIZE,
+    BATCH_SLEEP_SEC,
+    KEYWORD_CAP,
+    MAX_RESULTS,
+    PUBMED_API_KEY,
+    PUBMED_EMAIL,
+    PUBMED_QUERY,
+    RAW_DATA_DIR,
 )
 
 # Wire up Entrez
@@ -40,20 +44,24 @@ Entrez.api_key = PUBMED_API_KEY  # Boosts rate limit from 3 to 10 requests/sec
 # PARSING HELPERS
 # ============================================================
 def _parse_pub_date(pub_date_obj):
-    """Convert PubMed's PubDate dict to YYYY-MM-DD string."""
+    """
+    Convert PubMed's PubDate dict to a YYYY-MM-DD string.
+    Returns None when PubMed gives no usable year.
+    """
     month_abbr = {
         "Jan": "01", "Feb": "02", "Mar": "03", "Apr": "04",
         "May": "05", "Jun": "06", "Jul": "07", "Aug": "08",
         "Sep": "09", "Oct": "10", "Nov": "11", "Dec": "12"
     }
 
-    # Some records only have a MedlineDate string like "2024 Jan-Feb"
+    # Some records only have free text, like "2024 Jan-Feb" or "Winter 2024"
     if "MedlineDate" in pub_date_obj:
-        parts = str(pub_date_obj["MedlineDate"]).split()
-        year = parts[0] if parts else "0000"
-        return f"{year}-01-01"
+        match = re.search(r"\b(1[89]|20)\d{2}\b", str(pub_date_obj["MedlineDate"]))
+        return f"{match.group()}-01-01" if match else None
 
-    year  = str(pub_date_obj.get("Year",  "0000"))
+    year  = str(pub_date_obj.get("Year",  ""))
+    if not year.isdigit():
+        return None
     month = str(pub_date_obj.get("Month", "01"))
     day   = str(pub_date_obj.get("Day",   "01"))
 
@@ -222,12 +230,12 @@ def extract_to_data_lake():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     json_path = os.path.join(RAW_DATA_DIR, f"pubmed_raw_{timestamp}.json")
 
-    with open(json_path, "w") as f:
+    with open(json_path, "w", encoding="utf-8") as f:
         json.dump(articles, f, indent=2)
 
     print(f"\n[EXTRACT] Saved {len(articles)} articles to: {json_path}")
     print(f"[EXTRACT] Query: '{PUBMED_QUERY}'")
-    print(f"[EXTRACT] Raw data preserved as-is (no modifications)")
+    print("[EXTRACT] Raw data preserved as-is (no modifications)")
 
     return json_path
 
@@ -237,4 +245,4 @@ if __name__ == "__main__":
     print("PUBMED ETL PIPELINE - STEP 1: EXTRACT")
     print("=" * 60)
     raw_file = extract_to_data_lake()
-    print(f"\nNext step: Run transform.py")
+    print("\nNext step: Run transform.py")

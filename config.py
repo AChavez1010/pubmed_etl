@@ -4,6 +4,7 @@ Every other script imports from here instead of reading .env directly.
 """
 
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()

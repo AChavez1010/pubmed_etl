@@ -7,35 +7,30 @@
 -- These 3 tables are LINKED by PMID (foreign key):
 --   articles.pmid  ←→  authors.pmid
 --   articles.pmid  ←→  keywords.pmid
---
--- Same concept as:
---   campaigns.campaign_id  ←→  clients.campaign_id
---   clients.client_id      ←→  cases.client_id
 -- ============================================================
 
 -- Use the locally created pubmed_schema database
 USE pubmed_schema;
 
 -- ============================================================
--- TABLE 1: ARTICLES (main table - like your "campaigns" table)
--- Each article has a unique PMID, just like each campaign
--- has a unique campaign_id
+-- TABLE 1: ARTICLES (main table)
+-- Each article has a unique PMID
 -- ============================================================
 DROP TABLE IF EXISTS keywords;
 DROP TABLE IF EXISTS authors;
 DROP TABLE IF EXISTS articles;
 
 CREATE TABLE articles (
-    pmid VARCHAR(20) PRIMARY KEY,          -- Unique article ID (like campaign_id)
+    pmid VARCHAR(20) PRIMARY KEY,          -- Unique article ID
     title VARCHAR(500) NOT NULL,           -- Article title
     abstract TEXT,                          -- Article abstract (can be long)
     journal VARCHAR(200) NOT NULL,         -- Journal name
-    pub_date DATE NOT NULL,                -- Publication date
+    pub_date DATE,                         -- Publication date (null if PubMed gives none)
     doi VARCHAR(100)                       -- Digital Object Identifier
 );
 
 -- ============================================================
--- TABLE 2: AUTHORS (linked table - like your "clients" table)
+-- TABLE 2: AUTHORS (linked table)
 -- Multiple authors per article, linked by PMID (foreign key)
 -- ============================================================
 CREATE TABLE authors (
@@ -43,19 +38,21 @@ CREATE TABLE authors (
     pmid VARCHAR(20) NOT NULL,                 -- Links to articles table
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
-    affiliation VARCHAR(300),                  -- University/institution
+    affiliation TEXT,                          -- University/institution (some run past 800 characters)
+    UNIQUE KEY uq_author (pmid, first_name, last_name),  -- Makes re-runs safe
     FOREIGN KEY (pmid) REFERENCES articles(pmid)
         ON DELETE CASCADE
 );
 
 -- ============================================================
--- TABLE 3: KEYWORDS (detail table - like your "cases" table)
+-- TABLE 3: KEYWORDS (detail table)
 -- Multiple keywords per article, linked by PMID
 -- ============================================================
 CREATE TABLE keywords (
     keyword_id INT PRIMARY KEY AUTO_INCREMENT,  -- Unique keyword entry ID
     pmid VARCHAR(20) NOT NULL,                  -- Links to articles table
     keyword VARCHAR(200) NOT NULL,              -- The keyword itself
+    UNIQUE KEY uq_keyword (pmid, keyword),      -- Makes re-runs safe
     FOREIGN KEY (pmid) REFERENCES articles(pmid)
         ON DELETE CASCADE
 );

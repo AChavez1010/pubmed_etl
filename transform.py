@@ -14,13 +14,13 @@ What we're doing here:
   5. Save clean CSVs ready for MySQL import
 """
 
-import pandas as pd
+import glob
 import json
 import os
-import glob
-from datetime import datetime
 
-from config import RAW_DATA_DIR, CLEAN_DATA_DIR
+import pandas as pd
+
+from config import CLEAN_DATA_DIR, RAW_DATA_DIR
 
 
 def load_raw_data():
@@ -32,7 +32,7 @@ def load_raw_data():
     
     latest_file = max(raw_files)  # Most recent by filename timestamp
     
-    with open(latest_file, "r") as f:
+    with open(latest_file, "r", encoding="utf-8") as f:
         data = json.load(f)
     
     print(f"[TRANSFORM] Loaded raw data from: {latest_file}")
@@ -45,9 +45,7 @@ def transform_articles(raw_data):
     Clean and transform article data.
     
     This creates our ARTICLES table - the main table.
-    Think of this like the "campaigns" table at your job:
-    each article has a unique ID (PMID) just like each campaign
-    has a unique campaign_id.
+    Each article has a unique ID (PMID).
     """
     
     print("\n--- Transforming ARTICLES ---")
@@ -95,11 +93,11 @@ def transform_articles(raw_data):
     # Step 7: Standardize date format
     # Some dates come as "2024/06/15" instead of "2024-06-15"
     df["pub_date"] = df["pub_date"].str.replace("/", "-")
-    # Convert to actual date type for consistency
-    df["pub_date"] = pd.to_datetime(df["pub_date"]).dt.strftime("%Y-%m-%d")
+    # Convert to actual date type. An unreadable date becomes null, not a crash
+    df["pub_date"] = pd.to_datetime(df["pub_date"], errors="coerce").dt.strftime("%Y-%m-%d")
     
     # Step 8: Final validation
-    print(f"  Null values remaining:")
+    print("  Null values remaining:")
     print(f"    {df.isna().sum().to_dict()}")
     
     print(f"  CLEAN articles: {len(df)} records")
@@ -113,8 +111,6 @@ def transform_authors(raw_data, clean_pmids):
     This is NORMALIZATION - instead of repeating author info
     inside every article record, we create a separate AUTHORS table
     linked by PMID (foreign key).
-    
-    Think of this like your "clients" table linked by client_id.
     """
     
     print("\n--- Transforming AUTHORS ---")
@@ -139,7 +135,7 @@ def transform_authors(raw_data, clean_pmids):
             })
             author_id += 1
     
-    df = pd.DataFrame(authors)
+    df = pd.DataFrame(authors, columns=["author_id", "pmid", "first_name", "last_name", "affiliation"])
     print(f"  Records before cleaning: {len(df)}")
     
     # Fix casing: "carlos" → "Carlos", "university of buenos aires" → "University Of Buenos Aires"
@@ -154,7 +150,6 @@ def transform_authors(raw_data, clean_pmids):
     df["affiliation"] = df["affiliation"].replace("", "Unknown")
     
     # Remove duplicate authors WITHIN the same article
-    # (remember PMID 38901237 had James Miller listed twice)
     before = len(df)
     df = df.drop_duplicates(subset=["pmid", "first_name", "last_name"], keep="first")
     dupes_removed = before - len(df)
@@ -172,8 +167,8 @@ def transform_keywords(raw_data, clean_pmids):
     """
     Clean and transform keywords into a separate table.
     
-    This is like your "case details" table - linked back to the
-    main article by PMID, giving us extra detail we can filter on.
+    Linked back to the main article by PMID, giving us extra detail
+    we can filter on.
     """
     
     print("\n--- Transforming KEYWORDS ---")
@@ -195,7 +190,7 @@ def transform_keywords(raw_data, clean_pmids):
             })
             keyword_id += 1
     
-    df = pd.DataFrame(keywords)
+    df = pd.DataFrame(keywords, columns=["keyword_id", "pmid", "keyword"])
     print(f"  Records before cleaning: {len(df)}")
     
     # Standardize keywords to lowercase
@@ -220,7 +215,6 @@ def save_clean_data(articles_df, authors_df, keywords_df):
     Save clean data as CSVs.
     
     These CSVs are what get LOADED into MySQL (next step).
-    In production, this would write directly to Azure Database for MySQL.
     """
     
     os.makedirs(CLEAN_DATA_DIR, exist_ok=True)
@@ -241,27 +235,27 @@ def print_data_quality_report(articles_df, authors_df, keywords_df):
     print("DATA QUALITY REPORT")
     print("=" * 60)
     
-    print(f"\nArticles Table:")
+    print("\nArticles Table:")
     print(f"  Total records: {len(articles_df)}")
     print(f"  Unique journals: {articles_df['journal'].nunique()}")
     print(f"  Date range: {articles_df['pub_date'].min()} to {articles_df['pub_date'].max()}")
     print(f"  Null values: {articles_df.isna().sum().sum()}")
     
-    print(f"\nAuthors Table:")
+    print("\nAuthors Table:")
     print(f"  Total records: {len(authors_df)}")
     print(f"  Unique authors: {authors_df.drop_duplicates(subset=['first_name', 'last_name']).shape[0]}")
     print(f"  Unknown affiliations: {(authors_df['affiliation'] == 'Unknown').sum()}")
     
-    print(f"\nKeywords Table:")
+    print("\nKeywords Table:")
     print(f"  Total records: {len(keywords_df)}")
     print(f"  Unique keywords: {keywords_df['keyword'].nunique()}")
     
-    print(f"\nRelationships:")
+    print("\nRelationships:")
     print(f"  Avg authors per article: {len(authors_df) / len(articles_df):.1f}")
     print(f"  Avg keywords per article: {len(keywords_df) / len(articles_df):.1f}")
     
-    print(f"\nAll tables linked by PMID (foreign key)")
-    print(f"Ready for MySQL load!")
+    print("\nAll tables linked by PMID (foreign key)")
+    print("Ready for MySQL load!")
 
 
 if __name__ == "__main__":
@@ -287,4 +281,4 @@ if __name__ == "__main__":
     # Print quality report
     print_data_quality_report(articles_df, authors_df, keywords_df)
     
-    print(f"\nNext step: Run load_to_mysql.py to load into database")
+    print("\nNext step: Run load_to_mysql.py to load into database")
